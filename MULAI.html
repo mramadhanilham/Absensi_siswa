@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuangAbsen 2 · Penyiapan Netlify</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cloud.css"></head>
+<body><div class="setup">
+<div class="between"><div class="brand"><span>Ruang<span>Absen</span></span><small class="version">2.0</small></div><a href="index.html">Coba aplikasi</a></div>
+<div class="hero"><div><h1>Siapkan akun guru dan database</h1><p>Cukup sekali untuk seluruh sekolah. Setelah selesai, guru dapat masuk dari HP dan laptop.</p></div></div>
+<div class="stack">
+<section class="card stack"><h2><span>1</span>Buat proyek Firebase</h2>
+<ol><li>Masuk ke <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> dan buat proyek khusus RuangAbsen. Gunakan akun pengelola sekolah.</li>
+<li>Di <b>Authentication</b>, buka <b>Sign-in method</b>. Aktifkan <b>Email/Password</b>, lalu simpan.</li>
+<li>Buka <b>Realtime Database</b>, pilih <b>Create Database</b>, tentukan lokasi, lalu pilih <b>Locked mode</b>. Simpan URL yang tercantum pada tab Data.</li></ol>
+</section>
+<section class="card stack"><h2><span>2</span>Batasi akses per guru</h2>
+<p>Di <b>Realtime Database → Rules</b>, ganti aturan awal pada database baru dengan aturan berikut. Klik <b>Publish</b>.</p>
+<div class="wrap"><button class="outlined" id="copyRules">Salin aturan database</button><small id="copied" aria-live="polite"></small></div>
+<details id="rulesBox"><summary>Lihat aturan</summary><pre id="rulesText"></pre></details>
+<label class="row"><input type="checkbox" id="confirmed">Saya sudah menerbitkan aturan pada database khusus RuangAbsen.</label>
+</section>
+<section class="card stack"><h2><span>3</span>Hubungkan aplikasi web</h2>
+<p>Di Firebase, buka <b>Project settings → General → Your apps</b>. Pilih ikon Web <b>&lt;/&gt;</b> dan daftarkan aplikasi. Salin bagian <b>firebaseConfig</b> dari SDK setup and configuration.</p>
+<label>Konfigurasi web Firebase<textarea id="configText" rows="6" spellcheck="false" placeholder="Tempel seluruh blok const firebaseConfig = { ... } di sini"></textarea></label>
+<label>URL Realtime Database jika belum ada dalam konfigurasi<input id="dburl" type="url" placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app" autocomplete="off"></label>
+<small>Gunakan konfigurasi aplikasi web saja. Jangan masukkan sandi, private key, atau berkas akun layanan. Halaman ini membuat ZIP langsung di browser.</small>
+<div class="wrap"><button id="build" class="primary">Buat ZIP untuk Netlify</button><button id="configOnly" class="outlined">Unduh config.js saja</button></div><p class="bar" id="result" role="status" hidden></p></section>
+<section class="card stack"><h2><span>4</span>Unggah dan uji</h2>
+<ol><li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> dan unggah <b>RuangAbsen-V2-Aktif.zip</b> hasil langkah 3. Bila perlu, ekstrak ZIP tersebut lalu tarik folder yang langsung berisi index.html.</li>
+<li>Tambahkan nama domain Netlify tanpa https:// ke <b>Authentication → Settings → Authorized domains</b> di Firebase.</li>
+<li>Daftar lewat situs Netlify, verifikasi email, lalu masuk. Coba kelas fiktif di HP dan laptop. Sebelum memakai data siswa, periksa pembatasan akses sesuai PANDUAN.txt.</li></ol>
+</section></div></div>
+<script src="export.js"></script><script src="paket.js"></script><script src="siapkan.js"></script></body></html>

@@ -1,0 +1,123 @@
+RUANGABSEN 2.0  |  PANDUAN NETLIFY
+
+Untuk pertama kali, ekstrak ZIP di laptop lalu buka MULAI.html.
+Halaman ini membantu menyiapkan Firebase dan membuat ZIP untuk diunggah.
+Tidak perlu memasang Node.js atau mengedit kode.
+
+Untuk mencoba sekarang, buka index.html dan pilih Coba kelas contoh.
+Mode demo memuat 26 siswa fiktif dan datanya hilang saat halaman dimuat ulang.
+Jangan mencatat data siswa sungguhan dalam mode demo.
+
+A. PEMASANGAN SATU KALI OLEH PENGELOLA
+
+1. Buka https://console.firebase.google.com/ dan buat proyek khusus sekolah.
+   Aktifkan Authentication > Sign-in method > Email/Password.
+   Buat Realtime Database dalam Locked mode. Gunakan Realtime Database,
+   bukan Cloud Firestore. Catat URL database dari tab Data.
+
+2. Di Realtime Database > Rules, tempel isi database.rules.json atau gunakan
+   tombol Salin aturan database di MULAI.html. Tekan Publish. Aturan ini
+   dibuat untuk database baru yang khusus dipakai RuangAbsen. Mengganti
+   aturan database lama bisa memutus akses aplikasi lain.
+   Jangan memakai Test mode atau membuka akses baca dan tulis untuk umum.
+
+3. Daftarkan aplikasi Web di Project settings > General > Your apps.
+   Salin objek firebaseConfig dari pengaturan SDK. Tempel di MULAI.html
+   dan tambahkan URL database jika belum tercantum. Gunakan konfigurasi
+   publik aplikasi web. Jangan memakai akun layanan atau kunci privat.
+   Tombol Buat ZIP untuk Netlify menghasilkan RuangAbsen-V2-Aktif.zip.
+   Kata Aktif menandakan konfigurasi sudah dimasukkan. Koneksi belum diuji.
+   Pembuat ZIP hanya menyertakan berkas aplikasi bawaan beserta config.js.
+   Bila pernah menyunting kode sumber, unduh config.js saja, ganti versi
+   aslinya, lalu kemas sendiri folder aplikasi yang telah disunting.
+
+4. Masuk ke akun Netlify dan buka https://app.netlify.com/drop
+   Unggah RuangAbsen-V2-Aktif.zip. Alternatifnya, ekstrak ZIP hasil langkah 3
+   dan tarik folder yang langsung berisi index.html. Tidak ada perintah build.
+   Untuk memperbarui situs yang sama, gunakan area unggah di tab Deploys.
+   Jika ZIP awal sudah terunggah, halaman Siapkan database akan muncul.
+   Unggah kembali ZIP hasil langkah 3 di situs itu untuk menampilkan login.
+
+5. Di Firebase Authentication > Settings > Authorized domains, daftarkan
+   domain akhir Netlify, misalnya ruangabsen-sekolah.netlify.app.
+   Jangan sertakan https:// atau tanda garis miring. Tambahkan domain kustom
+   juga jika digunakan. Gunakan tautan HTTPS yang sama pada HP dan laptop.
+   Pembaruan ZIP dengan proyek Firebase yang sama tetap mengakses akun lama.
+
+B. UJI SEBELUM MEMAKAI DATA SISWA
+
+• Daftar dengan email akun A, verifikasi email, lalu tekan Saya sudah verifikasi.
+  Coba kelas fiktif dan tandai satu siswa sakit. Tunggu status Tersinkron.
+• Buka URL Netlify di HP. Masuk dengan akun A. Periksa kelas dan tanggal
+  yang sama, ubah satu nilai, lalu periksa perubahan itu di laptop.
+• Daftar dengan email akun B menggunakan browser berbeda. Akun B yang baru
+  harus melihat formulir kelas pertama, tanpa siswa atau nilai dari akun A.
+• Di Firebase Rules Playground, uji pembacaan /ruangabsen_v2/UID_A dengan
+  mengganti UID_A sesuai Authentication > Users. Tanpa autentikasi, dengan
+  UID akun B, atau tanpa email terverifikasi, akses harus ditolak. UID A
+  dengan email_verified bernilai true harus dapat membaca jalurnya sendiri.
+  Jangan memakai data sekolah sebelum pengaturan akses ini lolos uji.
+• Pendaftaran mandiri terbuka untuk pemilik email yang dapat diverifikasi.
+  Aplikasi tidak memeriksa status kepegawaian guru. Akun terpisah sehingga
+  guru lain tidak otomatis memperoleh akses ke kelas yang sama. Pemilik proyek
+  Firebase dan pengelola yang diberi hak administratif dapat mengakses database.
+
+C. CARA KERJA HARIAN
+
+• Pilih kelas dan tanggal. H = Hadir, I = Izin, S = Sakit, A = Alpa.
+  Setelah satu siswa ditandai, siswa lain otomatis hadir. Periksa nama dan
+  keterangan sebelum melanjutkan ke WhatsApp dan menentukan penerima.
+• Atur sekolah, kelas, jadwal, peran, mata pelajaran, KKM dan bobot di
+  Pengaturan. Semester 1 adalah Juli–Desember dan semester 2 Januari–Juni.
+  Nilai kosong dan Susulan tidak dianggap nol. Draf rapor disusun dari pola
+  kalimat, nilai, absensi, dan jurnal. Tinjau draf sebelum digunakan.
+• Ketuk status akun untuk melihat sinkronisasi, keluar, atau meminta tautan
+  ganti kata sandi. Gunakan Ingat saya hanya di perangkat pribadi.
+  PIN mengunci tampilan di browser itu saja. PIN tidak mengenkripsi data.
+• Sebelum berpindah perangkat atau menutup tab, tunggu status Tersinkron.
+  Jika terputus, biarkan tab terbuka sampai internet kembali. Selama sesi
+  browser, perubahan yang tertunda dicatat sementara jika ruang tersedia.
+  Mode akun memerlukan koneksi internet untuk masuk dan memuat ulang.
+• Jika Pembaruan tersedia muncul saat menyunting, periksa perubahan dengan
+  mengetuk status. Jika terjadi konflik, unduh salinan lokal sebelum memuat
+  versi server. Masukkan kembali perubahan lokal yang masih diperlukan.
+  Aplikasi tidak menggabungkan dua revisi yang bertabrakan secara otomatis.
+
+D. PINDAH DARI VERSI 1 DAN MEMBUAT CADANGAN
+
+1. Pada perangkat asal, buka versi 1 di browser yang menyimpan kelas Anda.
+   Pilih Pengaturan > Cadangan data > Unduh cadangan.
+2. Masuk ke versi 2. Pilih Pulihkan cadangan JSON pada layar kelas pertama,
+   atau buka Pengaturan > Cadangan data dan pulihkan berkas JSON.
+3. Pemulihan mengganti seluruh buku kelas pada akun aktif. Unduh cadangan
+   sebelumnya jika sudah ada data. Tunggu Tersinkron sebelum membuka HP.
+4. Simpan berkas JSON, Excel dan PDF secara pribadi. Jangan masukkan
+   berkas sekolah ke dalam folder yang diunggah ke Netlify.
+
+E. JIKA MENGALAMI KENDALA
+
+• Halaman penyiapan masih muncul setelah unggah. Periksa kembali bahwa
+  yang diunggah adalah ZIP keluaran MULAI.html, lalu muat ulang browser.
+• Akses ditolak. Periksa bahwa email terverifikasi, databaseURL dan
+  firebaseConfig berasal dari proyek yang sama dan Rules sudah diterbitkan.
+  Jika baru memverifikasi email, coba keluar dan masuk kembali.
+• Email tidak masuk. Periksa spam, ejaan email, pengaturan Authentication
+  dan kuota pengiriman. Gunakan Kirim ulang email bila diperlukan.
+• Data tidak muncul di perangkat lain. Periksa URL, akun, kelas, tahun
+  ajaran, semester, tanggal, dan status sinkronisasi di perangkat asal.
+• Aplikasi menyimpan satu buku kelas JSON berversi per UID, maksimal
+  3.000.000 karakter. Sinkronisasi mengirim isi buku kelas. Cadangkan dan
+  arsipkan tahun lama jika mendekati batas. Pantau pemakaian database dan
+  kuota di Firebase, terutama bila banyak guru memakai aplikasi.
+• Gunakan data sesuai kebijakan sekolah. Batasi akses pengelola, batasi
+  data yang dicatat, dan jaga keamanan perangkat. Aplikasi mengandalkan
+  aturan akses Firebase dan tidak menyediakan enkripsi ujung ke ujung.
+
+DOKUMENTASI
+https://firebase.google.com/docs/auth/web/password-auth
+https://firebase.google.com/docs/database/web/start
+https://firebase.google.com/docs/database/security/
+https://firebase.google.com/docs/database/web/read-and-write
+https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+Lisensi DM Sans dan Lucide disertakan dalam OFL.txt dan Lucide.txt.
+
